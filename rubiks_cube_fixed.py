@@ -4,6 +4,12 @@ import os
 import cv2
 import numpy as np
 
+# twophase resolves its table folder relative to the process working directory.
+# Anchor the process to this repository so premade tables in ./twophase are used
+# regardless of where the script is launched.
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+os.chdir(SCRIPT_DIR)
+
 import twophase.solver as sv
 
 # Configuration and display settings
